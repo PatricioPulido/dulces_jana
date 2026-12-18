@@ -2,39 +2,76 @@
 <html lang="es-CL">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dulces Jana — Alfajores, mini donitas y bandejas a pedido</title>
-<meta name="description" content="Dulces caseros hechos a mano: alfajores bañados, mini donitas glaseadas, frutos secos y bandejas personalizadas para regalar. Pedidos con 3 días de anticipación.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dulces Jana · Alfajores y mini donitas personalizadas a pedido</title>
+<meta name="description" content="Alfajores con mensaje, mini donitas glaseadas y cajas de regalo hechas a mano. Arma tu pedido online y confírmalo por WhatsApp con 3 días de anticipación.">
+<meta name="theme-color" content="#FBF3EE">
+<link rel="canonical" href="https://dulcesjana.cl/">
 
-<link rel="icon" href="assets/img/logo.jpeg" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Dulces Jana">
+<meta property="og:title" content="Dulces Jana · Alfajores y mini donitas personalizadas">
+<meta property="og:description" content="Dulces hechos a mano para regalar y celebrar. Arma tu pedido y confírmalo por WhatsApp.">
+<meta property="og:url" content="https://dulcesjana.cl/">
+<meta property="og:image" content="https://dulcesjana.cl/assets/img/web/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/img/web/logo-180.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/web/logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/web/donitas-frambuesa.webp">
 <link rel="stylesheet" href="assets/styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Dulces Jana",
+  "url": "https://dulcesjana.cl/",
+  "image": "https://dulcesjana.cl/assets/img/web/og.jpg",
+  "logo": "https://dulcesjana.cl/assets/img/web/logo.webp",
+  "description": "Alfajores con mensaje, mini donitas glaseadas y cajas de regalo hechas a mano, a pedido.",
+  "telephone": "+56992366502",
+  "areaServed": "CL",
+  "sameAs": ["https://www.instagram.com/dulces.janaaa"]
+}
+</script>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap">
-    <a href="#inicio" class="brand">
-      <img src="assets/img/logo.jpeg" alt="Logo de Dulces Jana">
-      <span>
+<a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a href="#inicio" class="brand" aria-label="Dulces Jana, inicio">
+      <img src="assets/img/web/logo-180.png" alt="" width="44" height="44">
+      <span class="brand-text">
         <span class="brand-name">Dulces Jana</span>
-        <span class="brand-sub">Alfajores &amp; Dulces</span>
+        <span class="brand-sub">Hecho a mano</span>
       </span>
     </a>
 
-    <nav class="main-nav" id="mainNav">
-      <a href="#productos">Productos</a>
+    <nav class="main-nav" id="mainNav" aria-label="Principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#personaliza">Personaliza</a>
       <a href="#como-pedir">Cómo pedir</a>
-      <a href="#por-que">Por qué elegirnos</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn-primary btn-small" href="https://wa.me/56992366502?text=Hola%20Jana!%20Quiero%20hacer%20un%20pedido%20%F0%9F%A7%81" target="_blank" rel="noopener">Pedir ahora</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
-        <span></span><span></span><span></span>
+      <a class="icon-btn" href="https://www.instagram.com/dulces.janaaa" target="_blank" rel="noopener" aria-label="Instagram de Dulces Jana">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <button class="cart-btn" type="button" data-open-cart aria-label="Ver mi pedido">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.4 10.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-btn-label">Mi pedido</span>
+        <span class="cart-count" data-cart-count hidden>0</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span>
       </button>
     </div>
   </div>
@@ -44,174 +81,171 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="ribbon">Hecho a mano en casa 🎀</span>
-        <h1>Dulces para regalar, compartir y celebrar</h1>
-        <p class="lede">Alfajores bañados con chocolate, mini donitas glaseadas y bandejas armadas a tu gusto. Cada dulce sale de la cocina de Alejandra, con diseños personalizados para la ocasión que estás celebrando.</p>
+        <p class="eyebrow"><span class="dot"></span> Pedidos abiertos · 3 días de anticipación</p>
+        <h1>Dulces hechos a mano para <em>regalar</em> y celebrar</h1>
+        <p class="lede">Alfajores con mensaje, mini donitas glaseadas y cajas de regalo listas para entregar. Elige del catálogo, personalízalo y confirma tu pedido por WhatsApp.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wa.me/56992366502?text=Hola%20Jana!%20Quiero%20hacer%20un%20pedido%20%F0%9F%A7%81" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-          <a class="btn btn-ghost" href="https://www.instagram.com/dulces.janaaa" target="_blank" rel="noopener">Ver catálogo en Instagram</a>
+          <a class="btn btn-primary" href="#catalogo">Ver catálogo</a>
+          <a class="btn btn-outline" href="https://wa.me/56992366502?text=Hola%20Jana!%20Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" data-wa>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+            Escribir por WhatsApp
+          </a>
         </div>
-        <div class="hero-meta">
-          <div><strong>115</strong><span>seguidores en Instagram</span></div>
-          <div><strong>14</strong><span>publicaciones de dulces</span></div>
-          <div><strong>3 días</strong><span>de anticipación mínima</span></div>
-        </div>
-      </div>
-
-      <div class="hero-photo">
-        <div class="hero-photo-frame">
-          <img src="assets/img/minidonuts.jpeg" alt="Mini donitas glaseadas de vainilla y frambuesa hechas por Dulces Jana" loading="eager">
-        </div>
-        <div class="hero-tag">Todo recien preparado</div>
-      </div>
-    </div>
-  </section>
-
-  <div class="scallop scallop-to-blush" aria-hidden="true"></div>
-
-  <!-- PRODUCTOS -->
-  <section id="productos" class="bg-blush">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="ribbon">El menú</span>
-        <h2>Lo que preparamos</h2>
-        <p class="lede">Todo se arma por encargo: eliges sabores, colores y mensajes. Alejandra lo prepara fresco para el día que lo necesites.</p>
-      </div>
-
-      <div class="gallery">
-        <article class="gallery-item gallery-item--wide">
-          <img src="assets/img/caja-cumpleanos.jpg" alt="Caja de alfajores con la palabra Feliz Cumpleaños y Te amo escrita en chocolate" loading="lazy">
-          <h3>Cajas con mensaje</h3>
-          <p>Nombres, fechas o dedicatorias escritas a mano en chocolate, para cumpleaños y aniversarios.</p>
-        </article>
-
-        <article class="gallery-item">
-          <img src="assets/img/alfajores-zebra.jpg" alt="Alfajores bañados en chocolate blanco y negro con diseño de rayas" loading="lazy">
-          <h3>Alfajores bañados</h3>
-          <p>Baño de chocolate a rayas, lunares o el diseño que seas capaz de imaginar.</p>
-        </article>
-
-        <article class="gallery-item">
-          <img src="assets/img/donas-corazones.jpg" alt="Mini donitas de chocolate con toppings de corazones y confites de colores" loading="lazy">
-          <h3>Donitas con toppings</h3>
-          <p>Confites, corazones y sprinkles pensados para cumpleaños y celebraciones.</p>
-        </article>
-
-        <article class="gallery-item">
-          <img src="assets/img/alfajores-estrellas.jpg" alt="Alfajores bañados en chocolate con sprinkles en forma de estrella" loading="lazy">
-          <h3>Alfajores rellenos</h3>
-          <p>Manjar casero bañado en chocolate, con sprinkles a elección.</p>
-        </article>
-
-        <article class="gallery-item gallery-item--wide">
-          <img src="assets/img/caja-alfa.jpeg" alt="Caja de regalo con moño rojo lista para entregar" loading="lazy">
-          <h3>Bandejas de regalo</h3>
-          <p>Armadas con cinta y detalles, listas para entregar tal cual llegan a tus manos.</p>
-        </article>
-
-        <article class="gallery-item">
-          <img src="assets/img/donas-azucar.jpg" alt="Donitas bañadas en chocolate con azúcar flor" loading="lazy">
-          <h3>Donitas espolvoreadas</h3>
-          <p>Baño de chocolate con azúcar flor, para quienes prefieren algo más simple.</p>
-        </article>
-
-        <article class="gallery-item">
-          <img src="assets/img/alfajor-relleno.jpg" alt="Alfajor relleno de manjar recién partido" loading="lazy">
-          <h3>Alfajores clásicos</h3>
-          <p>La receta de siempre: harina, manjar casero y mucha paciencia.</p>
-        </article>
-      </div>
-
-      <div class="nuez-note">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2C8 2 5 5.5 5 10c0 5 3 9 7 12 4-3 7-7 7-12 0-4.5-3-8-7-8Z" stroke="#C0273C" stroke-width="1.6"/>
-          <path d="M9 10c0-2 1.3-3.5 3-3.5" stroke="#C0273C" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-        <p><strong>También preparamos frutos secos garapiñados</strong> — almendras, maní y avellanas caramelizadas para acompañar tus bandejas. Cuéntanos la cantidad que necesitas y lo cotizamos.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="scallop scallop-to-cream" aria-hidden="true"></div>
-
-  <!-- COMO PEDIR -->
-  <section id="como-pedir">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="ribbon">Paso a paso</span>
-        <h2>Cómo pedir tu bandeja</h2>
-      </div>
-
-      <div class="steps">
-        <div class="step">
-          <span class="step-num">1</span>
-          <h3>Cuéntanos tu idea</h3>
-          <p>Escríbenos por WhatsApp o Instagram qué estás celebrando: cumpleaños, aniversario, o simplemente un antojo. Podemos guiarnos con fotos de referencia.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">2</span>
-          <h3>Reserva con anticipación</h3>
-          <p>Los pedidos se preparan frescos, por eso necesitamos un mínimo de 3 días para tenerlos listos con calma y buen detalle.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">3</span>
-          <h3>Coordina la entrega</h3>
-          <p>Vemos juntos el lugar y la hora que más te acomode para el retiro o despacho de tu pedido.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- POR QUE ELEGIRNOS -->
-  <section id="por-que" class="bg-blush">
-    <div class="wrap why-grid">
-      <div>
-        <span class="ribbon">Por qué elegirnos</span>
-        <h2>Dulces con dedicación, no en línea de producción</h2>
-
-        <ul class="why-list">
-          <li>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#C0273C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div>
-              <h3>Hecho a mano, en casa</h3>
-              <p>Sin relleno industrial ni recetas de fábrica: cada lote se baña y decora uno por uno.</p>
-            </div>
-          </li>
-          <li>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#C0273C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div>
-              <h3>Diseño a tu gusto</h3>
-              <p>Colores, mensajes y toppings pensados para la celebración que estás armando.</p>
-            </div>
-          </li>
-          <li>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#C0273C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div>
-              <h3>Listo para regalar</h3>
-              <p>Empacado con cinta y detalles, tal como se ve en las fotos, sin pasos extra de tu parte.</p>
-            </div>
-          </li>
+        <ul class="hero-points">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hecho en casa, por encargo</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Mensajes y colores a tu gusto</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Empacado listo para regalar</li>
         </ul>
       </div>
 
-      <div class="why-photo">
-        <img src="assets/img/caja-alfa.jpeg" alt="Caja de dulces envuelta con moño rojo, lista como regalo" loading="lazy">
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-blob"></div>
+        <figure class="hero-img hero-img--main">
+          <img src="assets/img/web/donitas-frambuesa.webp" alt="" width="900" height="1200" fetchpriority="high">
+        </figure>
+        <figure class="hero-img hero-img--a">
+          <img src="assets/img/web/alfajores-mensaje.webp" alt="" width="900" height="1200">
+        </figure>
+        <figure class="hero-img hero-img--b">
+          <img src="assets/img/web/caja-regalo-2.webp" alt="" width="408" height="535">
+        </figure>
+        <div class="hero-sticker">
+          <strong>100%</strong>
+          <span>casero</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="scallop scallop-to-choco" aria-hidden="true"></div>
+  <!-- CINTA DE OCASIONES -->
+  <div class="marquee" aria-label="Ocasiones">
+    <div class="marquee-track">
+      <span>Cumpleaños</span><span>Aniversarios</span><span>Día de la madre</span><span>Día del padre</span><span>San Valentín</span><span>Baby showers</span><span>Sorpresas</span><span>Colaciones</span>
+      <span aria-hidden="true">Cumpleaños</span><span aria-hidden="true">Aniversarios</span><span aria-hidden="true">Día de la madre</span><span aria-hidden="true">Día del padre</span><span aria-hidden="true">San Valentín</span><span aria-hidden="true">Baby showers</span><span aria-hidden="true">Sorpresas</span><span aria-hidden="true">Colaciones</span>
+    </div>
+  </div>
+
+  <!-- CATÁLOGO -->
+  <section id="catalogo" class="section">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <p class="kicker">Catálogo</p>
+          <h2>Elige tus dulces</h2>
+          <p class="section-sub">Agrega lo que te guste a tu pedido. Al final lo envías por WhatsApp y te respondemos con precio y disponibilidad.</p>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filtrar por categoría" id="filters">
+          <button class="chip is-active" role="tab" aria-selected="true" data-filter="todos">Todos</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite">
+        <noscript><p>Activa JavaScript para ver el catálogo, o escríbenos por <a href="https://wa.me/56992366502">WhatsApp</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONALIZA -->
+  <section id="personaliza" class="section section--tint">
+    <div class="wrap split">
+      <div class="split-media">
+        <img src="assets/img/web/caja-cumpleanos.webp" alt="Caja de alfajores personalizada con Feliz cumpleaños escrito en chocolate" loading="lazy" width="408" height="537">
+        <img src="assets/img/web/donitas-confites.webp" alt="Mini donitas con confites y corazones" loading="lazy" width="396" height="537">
+      </div>
+      <div class="split-copy">
+        <p class="kicker">Personaliza</p>
+        <h2>Cada pedido se diseña para tu celebración</h2>
+        <p class="section-sub">Nada sale de una línea de producción. Alejandra prepara y decora cada lote a mano, con los detalles que le pidas.</p>
+        <div class="feature-list">
+          <div class="feature">
+            <span class="feature-icon">✍️</span>
+            <div><h3>Mensajes en chocolate</h3><p>Nombres, fechas, “te amo” o “feliz día”, escritos a mano sobre cada alfajor.</p></div>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">🎨</span>
+            <div><h3>Colores y toppings</h3><p>Glaseados, sprinkles, confites y corazones combinados según la temática.</p></div>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">🎀</span>
+            <div><h3>Listo para regalar</h3><p>Cajas con ventana, cinta y sticker. Lo entregas tal como llega.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO PEDIR -->
+  <section id="como-pedir" class="section">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <p class="kicker">Cómo pedir</p>
+        <h2>Tu pedido en tres pasos</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">01</span>
+          <h3>Arma tu pedido</h3>
+          <p>Agrega productos desde el catálogo y cuéntanos la fecha, la ocasión y el mensaje que quieres.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">02</span>
+          <h3>Confirma por WhatsApp</h3>
+          <p>Te llega todo armado en un mensaje. Te respondemos con precio y disponibilidad para tu fecha.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">03</span>
+          <h3>Retira o recibe</h3>
+          <p>Coordinamos juntos el lugar y la hora de entrega. Pide con al menos 3 días de anticipación.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section id="preguntas" class="section section--tint">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="kicker">Preguntas frecuentes</p>
+        <h2>¿Tienes dudas?</h2>
+        <p class="section-sub">Si no encuentras tu respuesta, escríbenos y te ayudamos.</p>
+        <a class="btn btn-outline" href="https://wa.me/56992366502?text=Hola%20Jana!%20Tengo%20una%20consulta" target="_blank" rel="noopener">Hacer una consulta</a>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>¿Con cuánta anticipación debo pedir?</summary>
+          <p>Mínimo 3 días antes de la fecha de entrega. Todo se prepara fresco y decorado a mano, así que mientras antes nos escribas, mejor.</p>
+        </details>
+        <details>
+          <summary>¿Puedo pedir un diseño o mensaje especial?</summary>
+          <p>Sí. Cuéntanos la ocasión, los colores y el texto. Si tienes una foto de referencia, mándala por WhatsApp.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta?</summary>
+          <p>El precio depende de la cantidad y el nivel de personalización. Envía tu pedido desde la web y te respondemos con el valor exacto.</p>
+        </details>
+        <details>
+          <summary>¿Cómo es la entrega?</summary>
+          <p>Coordinamos contigo el lugar y la hora de retiro o despacho al confirmar el pedido.</p>
+        </details>
+        <details>
+          <summary>¿Hacen pedidos para eventos o empresas?</summary>
+          <p>Escríbenos con la cantidad y la fecha, y te cotizamos.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 
   <!-- CTA FINAL -->
   <section class="cta-final" id="contacto">
-    <div class="wrap">
-      <h2>¿Ya sabes qué vas a celebrar?</h2>
-      <p class="lede">Escríbenos y arma tu bandeja con al menos 3 días de anticipación.</p>
+    <div class="wrap cta-inner">
+      <img src="assets/img/web/logo.webp" alt="Logo de Dulces Jana" width="120" height="120" loading="lazy" class="cta-logo">
+      <h2>¿Qué vas a celebrar?</h2>
+      <p>Arma tu pedido o escríbenos directo. Respondemos por WhatsApp e Instagram.</p>
       <div class="cta-actions">
-        <a class="btn btn-primary" href="https://wa.me/56992366502?text=Hola%20Jana!%20Quiero%20hacer%20un%20pedido%20%F0%9F%A7%81" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/dulces.janaaa" target="_blank" rel="noopener">@dulces.janaaa en Instagram</a>
+        <a class="btn btn-light" href="#catalogo">Armar mi pedido</a>
+        <a class="btn btn-ghost-light" href="https://www.instagram.com/dulces.janaaa" target="_blank" rel="noopener">@dulces.janaaa</a>
       </div>
     </div>
   </section>
@@ -219,21 +253,78 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <span>© <span id="year"></span> Dulces Jana — Alfajores &amp; Dulces.</span>
-    <a href="https://www.instagram.com/dulces.janaaa" target="_blank" rel="noopener">Instagram @dulces.janaaa</a>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="assets/img/web/logo-180.png" alt="" width="40" height="40" loading="lazy">
+      <span>Dulces Jana · Alfajores &amp; mini donitas</span>
+    </div>
+    <nav class="footer-links" aria-label="Contacto">
+      <a href="https://wa.me/56992366502" target="_blank" rel="noopener">WhatsApp +56 9 9236 6502</a>
+      <a href="https://www.instagram.com/dulces.janaaa" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <small>© <span id="year"></span> Dulces Jana</small>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/56992366502?text=Hola%20Jana!%20Quiero%20hacer%20un%20pedido%20%F0%9F%A7%81" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-3.6-6.66" stroke="none"/><path d="M12 4a8 8 0 0 0-6.86 12.1L4 20l4.02-1.1A8 8 0 1 0 12 4Z" fill="#FBF3E6"/><path d="M9 8.5c.2-.4.4-.4.6-.4h.5c.15 0 .35 0 .5.4.2.5.6 1.5.65 1.6.06.1.1.25 0 .4-.1.15-.15.25-.3.4l-.4.45c-.15.15-.3.3-.13.6.17.3.75 1.24 1.6 2 .1.1 1.1.98 1.4.98.15.03.3.03.4-.1.16-.15.6-.7.75-.94.15-.24.3-.2.5-.12.2.08 1.3.6 1.5.72.2.1.35.15.4.24.05.1.05.55-.15 1.08-.2.53-1.15 1.05-1.6 1.1-.4.06-.9.08-1.45-.1-.33-.1-.75-.24-1.3-.47-2.3-1-3.8-3.3-3.9-3.45-.1-.15-.9-1.2-.9-2.3 0-1.1.55-1.6.75-1.85Z" fill="#C0273C"/></svg>
+<!-- Botón flotante de WhatsApp / pedido -->
+<a class="wa-float" href="https://wa.me/56992366502?text=Hola%20Jana!%20Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" id="waFloat">
+  <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
 </a>
 
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">&times;</button>
+<!-- Barra inferior móvil cuando hay productos en el pedido -->
+<div class="cart-bar" id="cartBar" hidden>
+  <span><strong data-cart-count>0</strong> productos en tu pedido</span>
+  <button class="btn btn-primary btn-small" type="button" data-open-cart>Ver pedido</button>
+</div>
+
+<!-- Panel del pedido -->
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="cartDrawer" aria-label="Mi pedido" aria-hidden="true" tabindex="-1">
+  <div class="drawer-head">
+    <h2>Mi pedido</h2>
+    <button class="icon-btn" type="button" id="closeCart" aria-label="Cerrar pedido">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    <ul class="cart-list" id="cartList"></ul>
+    <div class="cart-empty" id="cartEmpty">
+      <p>Tu pedido está vacío.</p>
+      <p class="muted">Agrega productos desde el catálogo y aquí podrás contarnos los detalles.</p>
+    </div>
+
+    <form class="order-form" id="orderForm" hidden>
+      <label>Tu nombre
+        <input type="text" name="nombre" autocomplete="given-name" placeholder="Ej: Camila">
+      </label>
+      <label>Fecha de entrega
+        <input type="date" name="fecha" id="fechaEntrega">
+        <small class="muted">Mínimo 3 días de anticipación.</small>
+      </label>
+      <label>Ocasión, mensaje o colores
+        <textarea name="detalle" rows="3" placeholder="Ej: cumpleaños de mi mamá, que diga “Feliz día Ana”, tonos rosados"></textarea>
+      </label>
+    </form>
+  </div>
+
+  <div class="drawer-foot" id="drawerFoot" hidden>
+    <button class="btn btn-primary btn-block" type="button" id="sendOrder">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+      Enviar pedido por WhatsApp
+    </button>
+    <p class="muted small">Te respondemos con el precio y la disponibilidad para tu fecha.</p>
+  </div>
+</aside>
+
+<!-- Visor de fotos -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar">&times;</button>
   <img src="" alt="" id="lightboxImg">
 </div>
 
-<script src="assets/main.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/main.js" defer></script>
 </body>
 </html>
