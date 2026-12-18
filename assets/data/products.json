@@ -1,0 +1,155 @@
+{
+  "_nota": "Catálogo de Dulces Jana. Este archivo se puede reemplazar más adelante por una tabla en Supabase (mismos campos) para administrar productos desde un panel.",
+  "categorias": [
+    {
+      "id": "alfajores",
+      "nombre": "Alfajores"
+    },
+    {
+      "id": "donitas",
+      "nombre": "Mini donitas"
+    },
+    {
+      "id": "regalos",
+      "nombre": "Cajas de regalo"
+    },
+    {
+      "id": "snacks",
+      "nombre": "Frutos secos y gomitas"
+    }
+  ],
+  "productos": [
+    {
+      "id": "alfajores-mensaje",
+      "nombre": "Alfajores con mensaje",
+      "categoria": "alfajores",
+      "descripcion": "Bañados en chocolate y escritos a mano: nombres, fechas o un “te amo” para quien quieras sorprender.",
+      "imagen": "assets/img/web/alfajores-mensaje.webp",
+      "alt": "Alfajores bañados en chocolate con la frase Feliz día Papito, te amamos escrita a mano",
+      "etiqueta": "Más pedido",
+      "precio": null,
+      "destacado": true
+    },
+    {
+      "id": "caja-cumpleanos",
+      "nombre": "Caja de cumpleaños",
+      "categoria": "alfajores",
+      "descripcion": "Caja de alfajores con “Feliz cumpleaños” y dedicatoria, decorada con los colores que elijas.",
+      "imagen": "assets/img/web/caja-cumpleanos.webp",
+      "alt": "Caja de alfajores con las palabras Feliz cumpleaños y Te amo escritas en chocolate",
+      "etiqueta": "Personalizable",
+      "precio": null,
+      "destacado": true
+    },
+    {
+      "id": "caja-alfajores",
+      "nombre": "Caja de alfajores personalizada",
+      "categoria": "alfajores",
+      "descripcion": "Seis alfajores bañados con mensajes, corazones y detalles a tu gusto. Ideal para aniversarios.",
+      "imagen": "assets/img/web/caja-alfajores.webp",
+      "alt": "Caja con seis alfajores bañados en chocolate con mensajes y corazones rojos",
+      "etiqueta": null,
+      "precio": null,
+      "destacado": false
+    },
+    {
+      "id": "donitas-frambuesa",
+      "nombre": "Donitas de frambuesa y vainilla",
+      "categoria": "donitas",
+      "descripcion": "Glaseado rojo de frambuesa y blanco de vainilla, con sprinkles. Las favoritas para cumpleaños.",
+      "imagen": "assets/img/web/donitas-frambuesa.webp",
+      "alt": "Mini donitas glaseadas de frambuesa y vainilla con sprinkles",
+      "etiqueta": "Favorita",
+      "precio": null,
+      "destacado": true
+    },
+    {
+      "id": "donitas-zebra",
+      "nombre": "Donitas zebra",
+      "categoria": "donitas",
+      "descripcion": "Chocolate negro y blanco a rayas, con sprinkles de chocolate.",
+      "imagen": "assets/img/web/donitas-zebra.webp",
+      "alt": "Mini donitas bañadas en chocolate negro y blanco con rayas",
+      "etiqueta": null,
+      "precio": null,
+      "destacado": false
+    },
+    {
+      "id": "donitas-confites",
+      "nombre": "Donitas con confites y corazones",
+      "categoria": "donitas",
+      "descripcion": "Baño de chocolate con confites de colores y corazones de azúcar. Encantan a los niños.",
+      "imagen": "assets/img/web/donitas-confites.webp",
+      "alt": "Mini donitas bañadas en chocolate con confites de colores y corazones de azúcar",
+      "etiqueta": null,
+      "precio": null,
+      "destacado": true
+    },
+    {
+      "id": "donitas-sprinkles",
+      "nombre": "Bandeja mixta de donitas",
+      "categoria": "donitas",
+      "descripcion": "Chocolate con sprinkles de colores y chocolate con azúcar flor, en una misma bandeja.",
+      "imagen": "assets/img/web/donitas-sprinkles.webp",
+      "alt": "Bandeja con mini donitas de chocolate con sprinkles de colores y azúcar flor",
+      "etiqueta": null,
+      "precio": null,
+      "destacado": false
+    },
+    {
+      "id": "donitas-chocolate",
+      "nombre": "Donitas con topping de chocolate",
+      "categoria": "donitas",
+      "descripcion": "Glaseado de frambuesa o manjar, coronadas con crema de chocolate y avellanas.",
+      "imagen": "assets/img/web/donitas-chocolate.webp",
+      "alt": "Mini donitas con glaseado de frambuesa y manjar coronadas con crema de chocolate",
+      "etiqueta": null,
+      "precio": null,
+      "destacado": false
+    },
+    {
+      "id": "donitas-azucar",
+      "nombre": "Donitas de chocolate y azúcar flor",
+      "categoria": "donitas",
+      "descripcion": "Baño de chocolate con azúcar flor, para quienes prefieren algo más simple.",
+      "imagen": "assets/img/web/donitas-azucar.webp",
+      "alt": "Mini donitas bañadas en chocolate espolvoreadas con azúcar flor",
+      "etiqueta": null,
+      "precio": null,
+      "destacado": false
+    },
+    {
+      "id": "caja-regalo",
+      "nombre": "Caja de regalo con cinta",
+      "categoria": "regalos",
+      "descripcion": "Tus dulces favoritos en caja con ventana y cinta roja, lista para entregar.",
+      "imagen": "assets/img/web/caja-regalo.webp",
+      "alt": "Caja de regalo con ventana y moño rojo con dulces en su interior",
+      "etiqueta": "Para regalar",
+      "precio": null,
+      "destacado": true
+    },
+    {
+      "id": "caja-regalo-mini",
+      "nombre": "Caja “Te quiero”",
+      "categoria": "regalos",
+      "descripcion": "Formato pequeño con cinta y sticker, perfecto como detalle o sorpresa.",
+      "imagen": "assets/img/web/caja-regalo-2.webp",
+      "alt": "Caja pequeña de dulces con moño rojo y sticker Te quiero",
+      "etiqueta": null,
+      "precio": null,
+      "destacado": false
+    },
+    {
+      "id": "snacks",
+      "nombre": "Frutos secos y gomitas",
+      "categoria": "snacks",
+      "descripcion": "Maní confitado, frutos secos garapiñados y gomitas en vasitos. Para cumpleaños y colaciones.",
+      "imagen": "assets/img/web/snacks.webp",
+      "alt": "Vasitos con maní confitado, frutos secos y gomitas de colores",
+      "etiqueta": null,
+      "precio": null,
+      "destacado": true
+    }
+  ]
+}
