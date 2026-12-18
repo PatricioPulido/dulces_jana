@@ -1,13 +1,12 @@
 // Dulces Jana · catálogo, pedido y WhatsApp. Sin dependencias.
 //
-// El catálogo se carga desde assets/data/products.json. Para pasar a un panel
-// autoadministrable (por ejemplo Supabase), basta con cambiar loadCatalog()
-// para que lea los productos desde la base de datos con los mismos campos.
+// El catálogo y los ajustes se leen desde Supabase (lo que se edita en /admin).
+// Si Supabase no está configurado o no responde, se usa assets/data/products.json.
 
 const WHATSAPP_NUMBER = '56992366502';
 const CATALOG_URL = 'assets/data/products.json';
 const CART_KEY = 'dj_pedido_v1';
-const MIN_DAYS = 3;
+let MIN_DAYS = 3;
 
 const state = { categorias: [], productos: [], filtro: 'todos', cart: loadCart() };
 
@@ -19,7 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setupDrawer();
   setupDateField();
   loadCatalog()
-    .then(({ categorias, productos }) => {
+    .then(({ categorias, productos, ajustes }) => {
+      applySettings(ajustes || {});
       state.categorias = categorias;
       state.productos = productos;
       // Limpia del pedido productos que ya no existan en el catálogo
@@ -37,9 +37,51 @@ document.addEventListener('DOMContentLoaded', () => {
 /* ---------------- Datos ---------------- */
 
 async function loadCatalog() {
+  const cfg = window.DJ_CONFIG || {};
+  if (cfg.supabaseUrl && cfg.supabaseKey) {
+    try {
+      return await loadFromSupabase(cfg);
+    } catch (err) {
+      console.warn('Supabase no respondió, uso el catálogo local', err);
+    }
+  }
   const res = await fetch(CATALOG_URL, { cache: 'no-cache' });
   if (!res.ok) throw new Error('catalogo');
   return res.json();
+}
+
+async function loadFromSupabase({ supabaseUrl, supabaseKey }) {
+  const headers = { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` };
+  const get = async path => {
+    const r = await fetch(`${supabaseUrl}/rest/v1/${path}`, { headers });
+    if (!r.ok) throw new Error(path);
+    return r.json();
+  };
+  const [categorias, productos, ajustesRows] = await Promise.all([
+    get('dulces_categorias?select=id,nombre&order=orden,nombre'),
+    get('dulces_productos?select=*&activo=eq.true&order=orden,nombre'),
+    get('dulces_ajustes?select=clave,valor')
+  ]);
+  if (!productos.length) throw new Error('catalogo vacío');
+  const ajustes = Object.fromEntries(ajustesRows.map(r => [r.clave, r.valor]));
+  return { categorias, productos, ajustes };
+}
+
+// Ajustes editables desde el panel: días de anticipación y fotos de portada.
+function applySettings(a) {
+  const dias = parseInt(a.min_dias, 10);
+  if (dias > 0 && dias !== MIN_DAYS) {
+    MIN_DAYS = dias;
+    document.querySelectorAll('[data-min-dias]').forEach(el => { el.textContent = dias; });
+    setupDateField();
+  }
+  ['hero_principal', 'hero_izquierda', 'hero_derecha'].forEach(key => {
+    const foto = a[key];
+    const img = document.querySelector(`[data-hero="${key}"]`);
+    if (!foto || !foto.imagen || !img) return;
+    img.src = foto.imagen;
+    img.style.objectPosition = foto.foco || '';
+  });
 }
 
 function loadCart() {
@@ -55,6 +97,7 @@ const cartQty = id => (state.cart.find(i => i.id === id) || {}).qty || 0;
 const cartTotal = () => state.cart.reduce((n, i) => n + i.qty, 0);
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const focusStyle = p => p.foco && /^\d{1,3}% \d{1,3}%$/.test(p.foco) ? ` style="object-position:${p.foco}"` : '';
 const formatCLP = n => new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(n);
 
 /* ---------------- Catálogo ---------------- */
@@ -83,7 +126,7 @@ function renderProducts() {
   grid.innerHTML = list.map((p, i) => `
     <article class="product" style="animation-delay:${Math.min(i, 8) * 40}ms" data-id="${esc(p.id)}">
       <button class="product-media" type="button" data-zoom aria-label="Ampliar foto de ${esc(p.nombre)}">
-        <img src="${esc(p.imagen)}" alt="${esc(p.alt || p.nombre)}" loading="lazy" decoding="async">
+        <img src="${esc(p.imagen)}" alt="${esc(p.alt || p.nombre)}" loading="lazy" decoding="async"${focusStyle(p)}>
         ${p.etiqueta ? `<span class="product-tag">${esc(p.etiqueta)}</span>` : ''}
       </button>
       <div class="product-body">
@@ -160,7 +203,7 @@ function renderCart() {
     const p = byId(i.id);
     if (!p) return '';
     return `<li class="cart-item">
-      <img src="${esc(p.imagen)}" alt="" loading="lazy">
+      <img src="${esc(p.imagen)}" alt="" loading="lazy"${focusStyle(p)}>
       <div>
         <h3>${esc(p.nombre)}</h3>
         ${addControl(p.id)}

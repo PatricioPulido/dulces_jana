@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/web/donitas-frambuesa.webp">
-<link rel="stylesheet" href="assets/styles.css?v=202612181604">
+<link rel="stylesheet" href="assets/styles.css?v=202612181700">
 
 <script type="application/ld+json">
 {
@@ -83,7 +83,7 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> Pedidos abiertos · 3 días de anticipación</p>
+        <p class="eyebrow"><span class="dot"></span> Pedidos abiertos · <span data-min-dias>3</span> días de anticipación</p>
         <h1>Dulces hechos a mano para <em>regalar</em> y celebrar</h1>
         <p class="lede">Alfajores con mensaje, mini donitas glaseadas y cajas de regalo listas para entregar. Elige del catálogo, personalízalo y confirma tu pedido por WhatsApp.</p>
         <div class="hero-actions">
@@ -103,13 +103,13 @@
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-blob"></div>
         <figure class="hero-img hero-img--main">
-          <img src="assets/img/web/donitas-frambuesa.webp" alt="" width="900" height="1200" fetchpriority="high">
+          <img src="assets/img/web/donitas-frambuesa.webp" alt="" width="900" height="1200" fetchpriority="high" data-hero="hero_principal">
         </figure>
         <figure class="hero-img hero-img--a">
-          <img src="assets/img/web/alfajores-mensaje.webp" alt="" width="900" height="1200">
+          <img src="assets/img/web/alfajores-mensaje.webp" alt="" width="900" height="1200" data-hero="hero_izquierda">
         </figure>
         <figure class="hero-img hero-img--b">
-          <img src="assets/img/web/caja-regalo-2.webp" alt="" width="408" height="535">
+          <img src="assets/img/web/caja-regalo-2.webp" alt="" width="408" height="535" data-hero="hero_derecha">
         </figure>
         <div class="hero-sticker">
           <strong>100%</strong>
@@ -197,7 +197,7 @@
         <li class="step">
           <span class="step-num">03</span>
           <h3>Retira o recibe</h3>
-          <p>Coordinamos juntos el lugar y la hora de entrega. Pide con al menos 3 días de anticipación.</p>
+          <p>Coordinamos juntos el lugar y la hora de entrega. Pide con al menos <span data-min-dias>3</span> días de anticipación.</p>
         </li>
       </ol>
     </div>
@@ -215,7 +215,7 @@
       <div class="faq">
         <details>
           <summary>¿Con cuánta anticipación debo pedir?</summary>
-          <p>Mínimo 3 días antes de la fecha de entrega. Todo se prepara fresco y decorado a mano, así que mientras antes nos escribas, mejor.</p>
+          <p>Mínimo <span data-min-dias>3</span> días antes de la fecha de entrega. Todo se prepara fresco y decorado a mano, así que mientras antes nos escribas, mejor.</p>
         </details>
         <details>
           <summary>¿Puedo pedir un diseño o mensaje especial?</summary>
@@ -300,7 +300,7 @@
       </label>
       <label>Fecha de entrega
         <input type="date" name="fecha" id="fechaEntrega">
-        <small class="muted">Mínimo 3 días de anticipación.</small>
+        <small class="muted">Mínimo <span data-min-dias>3</span> días de anticipación.</small>
       </label>
       <label>Ocasión, mensaje o colores
         <textarea name="detalle" rows="3" placeholder="Ej: cumpleaños de mi mamá, que diga “Feliz día Ana”, tonos rosados"></textarea>
@@ -325,6 +325,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/main.js?v=202612181604" defer></script>
+<script src="assets/config.js?v=202612181700" defer></script>
+<script src="assets/main.js?v=202612181700" defer></script>
 </body>
 </html>

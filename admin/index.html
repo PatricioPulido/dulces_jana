@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel · Dulces Jana</title>
+<meta name="theme-color" content="#FBF3EE">
+<link rel="icon" href="../assets/img/web/logo-180.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=202612181700">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" target="_blank" rel="noopener">
+    <img src="../assets/img/web/logo-180.png" alt="" width="36" height="36">
+    <span>Panel Dulces Jana</span>
+  </a>
+  <button class="link" id="logoutBtn" type="button" hidden>Salir</button>
+</header>
+
+<main>
+  <!-- Aviso si falta configurar Supabase -->
+  <section class="card notice" id="noConfig" hidden>
+    <h1>Falta conectar la base de datos</h1>
+    <p>Completa <code>supabaseUrl</code> y <code>supabaseKey</code> en <code>assets/config.js</code> para usar el panel.</p>
+  </section>
+
+  <!-- Login -->
+  <section class="card login" id="loginView" hidden>
+    <h1>Entrar</h1>
+    <p class="muted">Usa el correo y la contraseña de administración.</p>
+    <form id="loginForm">
+      <label>Correo <input type="email" name="email" autocomplete="username" required></label>
+      <label>Contraseña <input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn primary" type="submit">Entrar</button>
+      <p class="error" id="loginError" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="card notice" id="notAdmin" hidden>
+    <h1>Sin permiso</h1>
+    <p>Esta cuenta no está autorizada para editar el sitio. Pide que agreguen tu correo como administradora.</p>
+  </section>
+
+  <!-- App -->
+  <section id="appView" hidden>
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" type="button" data-tab="productos" role="tab">Productos</button>
+      <button class="tab" type="button" data-tab="portada" role="tab">Portada y ajustes</button>
+    </nav>
+
+    <div data-panel="productos">
+      <div class="bar">
+        <p class="muted" id="productCount"></p>
+        <button class="btn primary" type="button" id="newProduct">+ Nuevo producto</button>
+      </div>
+      <ul class="plist" id="productList"></ul>
+    </div>
+
+    <div data-panel="portada" hidden>
+      <div class="card">
+        <h2>Fotos de portada</h2>
+        <p class="muted">Son las tres fotos grandes del inicio. Sube cualquier foto: se ajusta sola. Toca la foto para elegir qué parte se ve siempre.</p>
+        <div class="hero-slots" id="heroSlots"></div>
+      </div>
+
+      <div class="card">
+        <h2>Anticipación de pedidos</h2>
+        <form class="inline" id="diasForm">
+          <label>Días mínimos <input type="number" name="dias" min="1" max="30" required></label>
+          <button class="btn" type="submit">Guardar</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Categorías</h2>
+        <ul class="cats" id="catList"></ul>
+        <form class="inline" id="catForm">
+          <label>Nueva categoría <input name="nombre" required maxlength="40" placeholder="Ej: Tortas"></label>
+          <button class="btn" type="submit">Agregar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Editor de producto -->
+<dialog id="editor">
+  <form id="productForm" method="dialog">
+    <header class="sheet-head">
+      <h2 id="editorTitle">Producto</h2>
+      <button class="link" type="button" data-close>Cerrar</button>
+    </header>
+
+    <div class="sheet-body">
+      <div class="photo-field" id="productPhoto"></div>
+
+      <label>Nombre <input name="nombre" required maxlength="80"></label>
+      <label>Categoría <select name="categoria" required></select></label>
+      <label>Descripción <textarea name="descripcion" rows="3" maxlength="300"></textarea></label>
+      <div class="two">
+        <label>Etiqueta <input name="etiqueta" maxlength="24" placeholder="Ej: Nuevo"></label>
+        <label>Precio desde (CLP) <input name="precio" type="number" min="0" step="100" placeholder="A cotizar"></label>
+      </div>
+      <label>Texto de la foto (para lectores de pantalla) <input name="alt" maxlength="160" placeholder="Describe lo que se ve en la foto"></label>
+      <div class="checks">
+        <label class="check"><input type="checkbox" name="activo"> Visible en el sitio</label>
+        <label class="check"><input type="checkbox" name="destacado"> Destacado (aparece primero)</label>
+      </div>
+    </div>
+
+    <footer class="sheet-foot">
+      <button class="btn danger" type="button" id="deleteProduct">Eliminar</button>
+      <button class="btn primary" type="submit" id="saveProduct">Guardar</button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/config.js?v=202612181700"></script>
+<script type="module" src="admin.js?v=202612181700"></script>
+</body>
+</html>
